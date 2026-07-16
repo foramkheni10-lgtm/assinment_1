@@ -1,0 +1,30 @@
+<!-- Develop nodejs application with following requirements:
+- Develop a route "/gethello" with GET method. It displays "Hello NodeJS!!" as response.
+- Make an HTML page and display.
+- Call "/gethello" route from HTML page using AJAX call. (Any frontend AJAX call API can be
+used.) -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1</title>
+</head>
+<body>
+    <button onclick="getMessage()">Get Hello</button>
+    <h3 id="result"></h3>
+    <script>
+        function getMessage(){
+            fetch("/gethello")
+            .then(response=>response.text())
+            .then(data=>{
+                document.getElementById("result").innerHTML=data
+            })
+            .catch(error=>{
+                console.log(err)
+            })
+        }
+    </script>
+</body>
+</html>
